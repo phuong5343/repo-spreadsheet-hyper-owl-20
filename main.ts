@@ -1,6 +1,6 @@
 import f from'node:fs';
 const I=process.env.MAKEFUN_INPUT_DIR??'/input',O=process.env.MAKEFUN_OUTPUT_DIR??'/output';
-const E=e=>{throw e},V='#VALUE!',K=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)|([A-Za-z]\w*)|(<>|<=|>=|[-+*/^&=<>%(),])|(.))/g;
+const E=e=>{throw e},V='#VALUE!',K=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)|([A-Za-z]\w*)|(<>|<=|>=|[-+*/^&=<>%(),])|(.))/g;
 const N=v=>{if(typeof v=='number'||typeof v=='boolean')return+v;if(v===null)return 0;if(typeof v=='string'){let m=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/.exec(v);if(!m)E(V);let n=+m[1];return m[2]?n/100:n}};
 const S=v=>{if(typeof v=='string')return v;if(v===null)return'';if(typeof v=='boolean')return v?'TRUE':'FALSE';if(typeof v=='number')return''+Number(v.toPrecision(15))};
 const B=v=>{if(typeof v=='string'){let s=v.toUpperCase();return s=='TRUE'?true:s=='FALSE'?false:E(V)}return v===null?false:!!v};
